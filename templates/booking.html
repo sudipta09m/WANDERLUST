@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="Booking-center">
+    <strong><b>Booking for ( {{package.package_name}} )</b></strong>
+    <div class="Boooking-input-box">
+        <fieldset>
+            <form method="POST" action="{{ url_for('booking_route', package_slug=package.slug) }}">
+                <input type="hidden" id="base-price" value="{{ package.price }}">
+
+                <div class="Booking-input">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" name="full_name" id="full_name" required>
+                </div>
+                <div class="Booking-input">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" required>
+                </div>
+                <div class="Booking-input">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" name="phone" id="phone" required>
+                </div>
+                <div class="Booking-input">
+                    <label for="number_of_people">Number of People</label>
+                    <input type="number" name="number_of_people" id="number_of_people" min="0" value="1" required oninput="calculateTotal()">
+                </div>
+
+                <div class="total-price-display" style="margin: 20px 0; font-size: 1.2em; font-weight: bold;">
+                    Total Price: Rs: <span id="total-price">{{ package.price }}</span>
+                </div>
+
+                <div class="form-action">
+                    <button type="submit" class="submit-btn">Book Now</button>
+                </div>
+
+            </form>
+        </fieldset>
+    </div>
+</div>
+
+<script>
+    function calculateTotal() {
+        // 1. Get the base price from the hidden input
+        const basePrice = parseFloat(document.getElementById('base-price').value);
+        
+        // 2. Get the number of people. Default to 1 if empty or invalid.
+        let numberOfPeople = parseInt(document.getElementById('number_of_people').value);
+        if (isNaN(numberOfPeople) || numberOfPeople < 1) {
+            numberOfPeople = 1;
+        }
+
+        // 3. Calculate total
+        const total = basePrice * numberOfPeople;
+
+        // 4. Update the display. toFixed(2) ensures it shows like currency (e.g., 150.00)
+        document.getElementById('total-price').innerText = total.toFixed(2);
+    }
+
+    // Run calculation once on page load to set initial state
+    window.onload = calculateTotal;
+</script>
+{% endblock %}

@@ -1,0 +1,507 @@
+/* Custom animations and scrollbar styles from the React component */
+
+@keyframes gradient {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(10px, 10px);
+    }
+}
+
+@keyframes gradient-slow {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-10px, -10px) rotate(5deg);
+    }
+}
+
+/* These classes are used by Tailwind's animation utilities */
+.animate-gradient {
+    animation: gradient 15s ease infinite;
+}
+
+.animate-gradient-slow {
+    animation: gradient-slow 20s ease infinite;
+}
+
+.delay-500 {
+    animation-delay: 0.5s;
+}
+
+.delay-1000 {
+    animation-delay: 1s;
+}
+
+/* Custom Webkit Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Custom Firefox Scrollbar */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+}
+
+/* IT APPLIES TO PAGES CONNECT WITH LAYOUT.HTML */
+
+
+/* --- 1. Default Styles (for "Phone") --- */
+
+.product_list {
+    /* This helps center the boxes on the page */
+    display: grid;
+    justify-content: center;
+    padding-left: 20px;
+    align-items: center;
+    gap: 16px;
+    /* Adds space between your boxes */
+}
+
+.curved-transparent-box {
+    /* On mobile, stack items vertically (image on top of text) */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+
+    /* Other styles for your box */
+    
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    width: 90%;
+    /* Make the box fill 90% of the phone screen */
+    max-width: 450px;
+    /* But don't let it get too wide */
+    cursor: pointer;
+}
+
+.product-image {
+    width: 200px;
+    /* The image will fill the box */
+    height: auto;
+    border-radius: 8px;
+    /* Your curved edges */
+    margin-bottom: 12px;
+    /* Space between image and text */
+}
+
+.curved-transparent-box strong {
+    font-size: 1.2rem;
+    text-align: center;
+    /* Center the text on mobile */
+}
+
+
+/* --- 2. "Windows" Styles (for wide screens) --- */
+
+/* This line is the Media Query.
+   It means "if the browser window is 768px wide or WIDER, apply these new rules." */
+@media (min-width: 768px) {
+    .product_list {
+        /* This helps center the boxes on the page */
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        align-items: center;
+        /* Adds space between your boxes */
+    }
+
+    .curved-transparent-box {
+        /* On desktop, put items side-by-side */
+        flex-direction: row;
+        align-items: flex-start;
+        /* Left-align (as you wanted before) */
+        text-align: left;
+        max-width: 500px;
+        /* Allow the box to be wider on desktop */
+    }
+
+    .product-image {
+        /* On desktop, make the image a fixed size */
+        width: 150px;
+        margin-bottom: 0;
+        /* Remove the space from below */
+        margin-right: 16px;
+        /* Add space to the right of the image */
+    }
+
+    .curved-transparent-box strong {
+        text-align: left;
+        /* Left-align the text */
+    }
+}
+
+/* Booking Page Centering */
+/* 
+.Booking-center form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+.Booking-input{
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+} */
+/* Optional: Reset standard fieldset styling if you don't want the border */
+.Booking-center {
+    text-align: center;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.Booking-input {
+    margin-bottom: 20px;
+    text-align: center;
+    padding-top: 30px;
+}
+
+/* 1. Makes label go ABOVE the input */
+.Booking-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 2. Styles the inputs with curves and light blue color */
+.Booking-input input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    /* Ensures padding doesn't break the width */
+    background-color: #f0f6ff;
+    /* Match the light blue theme */
+    border: none;
+    border-radius: 8px;
+    /* Curved edges */
+    font-size: 16px;
+}
+
+/* Optional: Style for when the user clicks inside the input */
+.Booking-input input:focus {
+    outline: 2px solid #007bff;
+    /* Highlights with a blue ring when active */
+    background-color: #fff;
+    /* Optionally turns white when typing */
+}
+
+/* Style for the submit button */
+.booking-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.booking-submit:hover {
+    background-color: #0056b3;
+}
+
+.submit-btn {
+    width: 100%;
+    /* Makes button span the full form width */
+    padding: 14px 20px;
+    /* Nice internal spacing */
+    background-color: #007bff;
+    /* A strong blue to stand out */
+    color: white;
+    /* White text */
+    border: none;
+    /* Removes standard ugly borders */
+    border-radius: 10px;
+    /* The "curve" you requested */
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Shows a hand icon on hover */
+    transition: all 0.3s ease;
+    /* Smooth transition for hover effects */
+    margin-top: 10px;
+    /* A little space above the button */
+}
+
+/* Optional: Darkens the button slightly when you hover over it */
+.submit-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    /* Subtle lift effect */
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    /* Adds a soft shadow */
+}
+
+/* destination.html */
+.search-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    /* Left padding makes room for icon */
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+.Our-package {
+    font-size: 40px;
+    text-align: center;
+    padding: 20px;
+
+}
+
+
+
+/* Destination_details.html */
+.btn-style-1 {
+
+    display: inline-block;
+    padding-top: 20px;
+    padding: 12px 24px;
+    /* comfortable clicking area */
+    background-color: #007bff;
+    /* Vibrant blue */
+    color: white;
+    /* White text for contrast */
+    border: none;
+    /* Removes default ugly borders */
+    border-radius: 8px;
+    /* Rounded corners */
+    font-size: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    /* Removes underline if used on <a> tags */
+    cursor: pointer;
+    /* Shows hand icon on hover */
+    box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+    /* Subtle depth */
+    transition: all 0.3s ease;
+    /* Smooth animation for hover effects */
+}
+
+/* Hover Effect */
+.btn-style-1:hover {
+    background-color: #0056b3;
+    /* Slightly darker blue */
+    transform: translateY(-2px);
+    /* Moves up slightly */
+    box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+    /* larger shadow */
+}
+
+.btn-style-2 {
+    display: inline-block;
+    padding: 14px 28px;
+    /* Creates a smooth color shift from blue to teal */
+    background-image: linear-gradient(to right, #1FA2FF 0%, #12D8FA 51%, #1FA2FF 100%);
+    background-size: 200% auto;
+    /* Essential for the hover animation */
+    color: white;
+    border-radius: 50px;
+    /* Fully rounded "pill" shape */
+    border: none;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 15px 0 rgba(65, 132, 234, 0.75);
+    /* Glowing blue shadow */
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.btn-style-2:hover {
+    background-position: right center;
+    /* shifts the gradient on hover */
+    transform: scale(1.05);
+    /* Grows slightly larger */
+}
+
+.submit-btn {
+    display: block;
+    /* Makes it take up its own line */
+    margin: 20px auto 0;
+    /* Top: 20px, Left/Right: auto (centers it), Bottom: 0 */
+    width: 50%;
+    /* Optional: Set a specific width if you don't want it full-width */
+}
+
+.form-action {
+    text-align: center;
+    /* Centers inline elements (like buttons) inside it */
+    margin-top: 50px;
+    /* Adds a little space above the button */
+}
+
+
+
+
+
+
+/* index.html */
+/* Ensure the nav content spreads items out */
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    /* Crucial: Pushes logo left, menu right */
+    align-items: center;
+    padding: 15px 30px;
+    /* ... keep your existing glass effect styles here ... */
+}
+
+/* Mobile Menu Toggle Icon Styles */
+.menu-toggle {
+    display: none;
+    /* Hidden by default on Desktop */
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1002;
+    /* Ensure it's on top of everything */
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    /* Bright white to be visible on glass */
+    margin: 4px 0;
+    transition: 0.4s;
+    border-radius: 2px;
+}
+
+/* MOBILE VIEW adjustments */
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+        /* Force show on mobile */
+    }
+
+    .nav-links {
+        /* Hides the regular links initially */
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        /* Darker glass background for better readability when open */
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        padding: 20px 0;
+        border-radius: 0 0 20px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* The class JS will add to show the menu */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        margin: 15px 0;
+        font-size: 1.2rem;
+    }
+}
+
+
+/* IMAGES STORE IN DESTINATION DETAILS */
+
+.image_lists {
+    display: flex;
+    gap: 8px;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding-bottom: 10px;
+}
+
+.image_style {
+    flex-shrink: 0;
+}
+
+.image_style img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+
+}
+
+
+/* CONTAINER OF DESTINATION DETAILS */
+.mb-3 {
+    padding-top: 20px;
+    font-size: 150%;
+    text-align: center;
+}
+
+.text-info {
+    padding-top: 10px;
+    font-size: 120%;
+    text-align: center;
+}
+
+.products-details {
+    display: grid;
+    gap: 20px;
+}
+
+.products-details button {
+    margin-top: 10px;
+
+}
+
+.container-of-products {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}

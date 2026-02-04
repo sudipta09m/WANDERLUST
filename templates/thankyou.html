@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container text-center mt-5">
+    <h2 class="text-success">Thank You for your Reservation!</h2>
+    
+    <h4>Package: <strong>{{ package.package_name }}</strong></h4>
+    
+    <p class="lead mt-4"> We will contact you soon via your contact number. </p>
+    
+    <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+</div>
+
+{% endblock %}

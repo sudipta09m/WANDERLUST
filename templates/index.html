@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Travel Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/index.css">
+    <script src="/static/index.js" defer></script>
+</head>
+
+<body>
+
+    <div class="animated-bg bg-1"></div>
+    <div class="animated-bg bg-2"></div>
+
+    <div class="orb" id="orb1"></div>
+    <div class="orb" id="orb2"></div>
+    <div class="orb" id="orb3"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content glass-panel">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i data-lucide="plane"></i>
+                    </div>
+                    <span class="logo-text">Wanderlust</span>
+                </a>
+                <div class="menu-icon" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="{{ url_for('package_list') }}" class="list">Destinations</a></li>
+                    <li><a href="#" class="list">Your Booking</a></li>
+
+                </ul>
+                <!-- <div class="nav-links">
+                    <button class="btn btn-glass nav-btn"><a href="{{ url_for('package_list') }}">Destinations</a></button>
+                    
+
+                    <button class="btn btn-glass nav-btn">Your Bookings</button>
+                </div> -->
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <div class="main-grid">
+
+            <aside class="glass-panel contact-panel custom-scrollbar">
+                <div class="contact-wrapper">
+                    <div class="contact-header">
+                        <div class="header-icon">
+                            <i data-lucide="globe"></i>
+                        </div>
+                        <h2>Get In Touch</h2>
+                        <p>Let's plan your dream vacation together</p>
+                    </div>
+
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <div class="contact-icon icon-phone">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <p class="contact-label">Phone</p>
+                                <p class="contact-value">+91 6294607200</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon icon-mail">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <p class="contact-label">Email</p>
+                                <p class="contact-value">hello.wanderlust1@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon icon-map">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <p class="contact-label">Address</p>
+                                <p class="contact-value">West Bengal, Birbhum, Rampurhat Margram RD,  731224</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon icon-clock">
+                                <i data-lucide="clock"></i>
+                            </div>
+                            <div>
+                                <p class="contact-label">Business Hours</p>
+                                <p class="contact-value">9AM - 6PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper glass-panel-inner">
+                        <h3>Send us message</h3>
+                        <form class="contact-form" method="post">
+                            <div class="form-group">
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" class="form-input" placeholder="Your Email">
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-textarea" id="message" name="message"
+                                    placeholder="Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gradient">
+                                <i data-lucide="send"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="glass-panel destinations-panel custom-scrollbar">
+                <div class="destinations-header">
+                    <h2>Discover Recently Added Destinations</h2>
+                    <p>Explore the world's most beautiful places</p>
+
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search destinations..." id="searchInput">
+                    </div>
+                </div>
+
+                <div class="destinations-grid" id="destinationsGrid">
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1622308644420-b20142dc993c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                                alt="Darjeeling">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.7</span>
+                            </div>
+                            <h3 class="card-title">Darjeeling</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">
+                                Scenic hill station known for tea gardens and panoramic views (Queen of the Hills)
+                            </p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>7 Days</span>
+                                </div>
+                                <span class="card-price">1999 - 4999  /Day</span>
+                            </div>
+                            <button class="btn btn-gradient">Get Info</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://blog.zippitrip.in/wp-content/uploads/2021/10/gangtok-tour-packages.jpg"
+                                alt="Gangtok, Sikkim">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.9</span>
+                            </div>
+                            <h3 class="card-title">Gangtok, Sikkim</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">
+                                
+                            </p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>4 Days and 5 nights</span>
+                                    <span class="card-price">6999-8999/Per Person</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-gradient">Get Info</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&auto=format&fit=crop"
+                                alt="Paris, France">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.9</span>
+                            </div>
+                            <h3 class="card-title">Paris, France</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">The city of love, art, culture, and exquisite cuisine</p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>5 Days</span>
+                                </div>
+                                <span class="card-price">$1,499</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&auto=format&fit=crop"
+                                alt="Maldives">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>5.0</span>
+                            </div>
+                            <h3 class="card-title">Maldives</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">Overwater bungalows and pristine turquoise lagoons</p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>8 Days</span>
+                                </div>
+                                <span class="card-price">$2,299</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&auto=format&fit=crop"
+                                alt="Tokyo, Japan">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.8</span>
+                            </div>
+                            <h3 class="card-title">Tokyo, Japan</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">Modern metropolis blending tradition with cutting-edge
+                                technology</p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>6 Days</span>
+                                </div>
+                                <span class="card-price">$1,699</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&auto=format&fit=crop"
+                                alt="Dubai, UAE">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.7</span>
+                            </div>
+                            <h3 class="card-title">Dubai, UAE</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">Luxury shopping, ultramodern architecture, and desert adventures
+                            </p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>5 Days</span>
+                                </div>
+                                <span class="card-price">$1,899</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=800&auto=format&fit=crop"
+                                alt="Iceland">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.9</span>
+                            </div>
+                            <h3 class="card-title">Iceland</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">Land of fire and ice with stunning natural wonders</p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>9 Days</span>
+                                </div>
+                                <span class="card-price">$1,799</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div class="card destination-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&auto=format&fit=crop"
+                                alt="New York, USA">
+                            <div class="card-image-overlay"></div>
+                            <div class="card-rating">
+                                <i data-lucide="star" class="star-icon"></i>
+                                <span>4.7</span>
+                            </div>
+                            <h3 class="card-title">New York, USA</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="card-description">The city that never sleeps with iconic landmarks and culture</p>
+                            <div class="card-footer">
+                                <div class="card-info">
+                                    <i data-lucide="clock"></i>
+                                    <span>5 Days</span>
+                                </div>
+                                <span class="card-price">$1,199</span>
+                            </div>
+                            <button class="btn btn-gradient">Book Now</button>
+                        </div>
+                    </div>
+
+                    <div id="noResults" class="no-results-message" style="display: none;">
+                        <div class="no-results-content glass-panel-inner">
+                            <i data-lucide="search"></i>
+                            <p>No destinations found</p>
+                            <p>Try a different search term</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const destinationsGrid = document.getElementById('destinationsGrid');
+            const cards = destinationsGrid.getElementsByClassName('destination-card');
+            const noResultsMessage = document.getElementById('noResults');
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                let visibleCount = 0;
+
+                // Loop through all destination cards
+                for (const card of cards) {
+                    const title = card.querySelector('.card-title').textContent.toLowerCase();
+                    const description = card.querySelector('.card-description').textContent.toLowerCase();
+
+                    // Check if title or description includes the search query
+                    const isVisible = title.includes(query) || description.includes(query);
+
+                    if (isVisible) {
+                        card.style.display = ''; // Show card
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none'; // Hide card
+                    }
+                }
+
+                // Show or hide the "No results" message
+                if (visibleCount === 0) {
+                    noResultsMessage.style.display = 'block';
+                } else {
+                    noResultsMessage.style.display = 'none';
+                }
+            });
+
+            // Activate Lucide icons *after* the DOM is ready and new elements (like the 'no results' icon) are present
+            lucide.createIcons();
+        });
+
+
+
+        // ... inside your existing DOMContentLoaded event listener ...
+
+        // Mobile Menu Toggle Script
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.toggle('is-active');
+                navLinks.classList.toggle('active');
+            });
+        }
+    </script>
+
+</body>
+
+</html>

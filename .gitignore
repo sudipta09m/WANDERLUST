@@ -1,0 +1,5 @@
+.bkz/
+__pycache__/
+*.pyc
+instance/
+plan.txt
