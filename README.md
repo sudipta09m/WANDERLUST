@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🧭 WANDERLUST
-# Link For accessing The site ( https://ghoul09.pythonanywhere.com/ )
+# Link For accessing The site  https://ghoul09.pythonanywhere.com/ 
 
 ### Find your next escape. Make it unforgettable.
 
