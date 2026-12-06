@@ -669,7 +669,13 @@ img {
     }
 
     .destinations-panel {
-        height: calc(100vh - 11rem);
+        height: calc(100vh - 9rem);
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .contact-panel {
+        height: calc(100vh - 9rem);
         min-height: 0;
         overflow-y: auto;
     }
