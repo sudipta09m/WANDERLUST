@@ -22,9 +22,7 @@ An inviting travel-discovery and booking web app for exploring destinations, bro
 
 Browse eight featured destinations, discover locally stored travel packages, and reserve a trip with a total calculated on the server. The interface pairs a colorful glass-inspired design with responsive layouts and quick destination search.
 
-<p align="center">
-  <img src="docs/screenshots/homepage.png" alt="Wanderlust home page showing destination cards and the contact panel" width="100%">
-</p>
+![Wanderlust home page showing destination cards and the contact panel](./docs/screenshots/homepage.png)
 
 ## Features
 
