@@ -178,9 +178,11 @@ img {
     max-width: 80rem;
     /* max-w-7xl */
     margin: 0 auto;
+    position: relative;
 }
 
 .nav-content {
+    position: relative;
     border-radius: 1rem;
     /* rounded-2xl */
     padding: 1rem 1.5rem;
@@ -294,8 +296,7 @@ img {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    height: calc(100vh - 9rem);
-    /* 7rem top + 2rem bottom padding */
+    align-items: start;
 }
 
 /* --- Left Column: Contact --- */
@@ -303,8 +304,7 @@ img {
     border-radius: 1.5rem;
     /* rounded-3xl */
     padding: 2rem;
-    height: 100%;
-    overflow-y: auto;
+    min-width: 0;
 }
 
 .contact-wrapper {
@@ -411,6 +411,11 @@ img {
     font-size: 0.9rem;
     font-weight: 600;
     color: white;
+    overflow-wrap: anywhere;
+}
+
+.contact-item > div:last-child {
+    min-width: 0;
 }
 
 .contact-form-wrapper h3 {
@@ -454,8 +459,7 @@ img {
     border-radius: 1.5rem;
     /* rounded-3xl */
     padding: 1.5rem;
-    height: 100%;
-    overflow-y: auto;
+    min-width: 0;
 }
 
 .destinations-header {
@@ -523,6 +527,7 @@ img {
     /* rounded-2xl */
     overflow: hidden;
     transition: all 0.5s ease;
+    min-width: 0;
 }
 
 .card:hover {
@@ -610,13 +615,16 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
 }
 
 .card-info {
-    font-size: 30px;
+    font-size: 1rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .card-info i {
@@ -631,7 +639,7 @@ img {
 }
 
 .card-price {
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     font-weight: 700;
     color: white;
 }
@@ -659,6 +667,12 @@ img {
     .main-grid {
         grid-template-columns: 380px 1fr;
     }
+
+    .destinations-panel {
+        height: calc(100vh - 11rem);
+        min-height: 0;
+        overflow-y: auto;
+    }
 }
 
 
@@ -670,8 +684,14 @@ img {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0.5rem;
-    border: 1px solid white;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .menu-icon span {
@@ -683,11 +703,19 @@ img {
 }
 .nav-links li {
     list-style: none;
-    padding: 10px;
-    border: 1px solid white;
+    padding: 0;
 }
 .nav-links li:hover {
-    opacity: 0.7;
+    opacity: 1;
+}
+
+.nav-links a {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.12);
+    text-align: center;
 }
 
 /* TO SHOW THE MENU IN SMALL SCREEN */
@@ -698,15 +726,18 @@ img {
 
     .nav-links {
         display: flex;
-        border-radius: 10px;
-        border: 2px solid white;
+        border-radius: 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.55);
         flex-direction: column;
-        background-color: #6ba3e3;
+        background: rgba(54, 110, 178, 0.96);
+        backdrop-filter: blur(18px);
         position: absolute;
-        top: 60px;
-        right: 20px;
-        width: 150px;
-        padding: 15px;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        width: min(220px, calc(100vw - 1.5rem));
+        padding: 0.55rem;
+        gap: 0.45rem;
+        box-shadow: 0 16px 38px rgba(20, 42, 84, 0.28);
 
         /* ANIMATION SETUP */
         transform: translateY(-20px);
@@ -722,9 +753,133 @@ img {
         
     }
     .nav-links li {
-    list-style: none;
-    padding: 7px;
-    border: none;
+        width: 100%;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 0.8rem 0.9rem;
+        border: 0;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .nav-content {
+        padding: 0.7rem 0.85rem;
+    }
+
+    .logo {
+        gap: 0.55rem;
+    }
+
+    .logo-icon {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    .main-container {
+        padding: 6rem 0.75rem 1.25rem;
+    }
+
+    .main-grid {
+        height: auto;
+        gap: 0.9rem;
+    }
+
+    .contact-panel,
+    .destinations-panel {
+        height: auto;
+        overflow: visible;
+        padding: 1rem;
+        border-radius: 1.1rem;
+    }
+
+    .destinations-panel {
+        order: 1;
+    }
+
+    .contact-panel {
+        order: 2;
+    }
+
+    .contact-wrapper {
+        gap: 1.25rem;
+    }
+
+    .contact-header h2 {
+        font-size: 1.55rem;
+    }
+
+    .contact-info-list {
+        gap: 0.7rem;
+    }
+
+    .contact-item {
+        padding: 0.8rem;
+    }
+
+    .contact-value {
+        font-size: 0.85rem;
+    }
+
+    .glass-panel-inner {
+        padding: 1rem;
+    }
+
+    .destinations-header {
+        margin-bottom: 1rem;
+    }
+
+    .destinations-header h2 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+    }
+
+    .destinations-header p {
+        margin-bottom: 1rem;
+    }
+
+    .destinations-grid {
+        gap: 0.9rem;
+    }
+
+    .card-image-wrapper {
+        height: 11rem;
+    }
+
+    .card-content {
+        padding: 0.85rem;
+    }
+
+    .card-price {
+        font-size: 1rem;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .contact-icon {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .contact-value {
+        font-size: 0.8rem;
+    }
+
+    .destinations-header h2 {
+        font-size: 1.45rem;
+    }
 }
 }
 

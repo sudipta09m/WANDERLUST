@@ -6,56 +6,66 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="Our-package">
-    <strong>Our Packages</strong>
-</div>
+<main class="package-list-page">
+    <header class="package-list-header">
+        <p class="package-list-eyebrow">Find your next journey</p>
+        <h1>Our Packages</h1>
+    </header>
 
-<div class="search-wrapper">
-    <i class="fa fa-search search-icon"></i>
-    <input type="text" id="searchInput" placeholder="Search packages...">
-</div>
-
-<div class="product_list">
-    {% for pkg in package %}
-    <div class="curved-transparent-box package-item"
-        onclick='window.location.href="{{url_for("package_details", package_slug=pkg.slug)}}"'
-        style="align-items: flex-start; cursor: pointer;">
-
-        {% if pkg.image_frame %}
-        <img class="product-image" src="{{ url_for('static', filename='uploads/' + pkg.image_frame) }}"
-            alt="{{ pkg.package_name }}" style="max-width: 200px; height: auto;">
-        {% else %}
-        <img class="product-image" src="{{ url_for('static', filename='images/placeholder.png') }}"
-            style="max-width: 200px; height: auto;">
-        {% endif %}
-
-        <div class="products-details">
-            <strong class="pkg-name"> {{ pkg.package_name }} </strong>
-            <strong class="pkg-price"> Rupees: {{ pkg.price }} / Person </strong>
-            <button class="btn-style-1"> View Details </button>
-        </div>
-
+    <div class="search-wrapper">
+        <label class="package-search-label" for="searchInput">Search packages</label>
+        <input type="search" id="searchInput" placeholder="Search by destination...">
     </div>
-    {% endfor %}
-</div>
+
+    <div class="product_list">
+        {% for pkg in package %}
+        <a class="curved-transparent-box package-item"
+            href="{{ url_for('package_details', package_slug=pkg.slug) }}">
+            <div class="package-image-frame">
+                {% if pkg.id in package_image_urls %}
+                <img class="product-image" src="{{ package_image_urls[pkg.id] }}"
+                    alt="{{ pkg.package_name }}" loading="lazy">
+                <span class="product-image-fallback" aria-hidden="true" hidden>{{ pkg.package_name[0]|upper }}</span>
+                {% else %}
+                <span class="product-image-fallback" aria-hidden="true">{{ pkg.package_name[0]|upper }}</span>
+                {% endif %}
+            </div>
+
+            <div class="products-details">
+                <span class="package-card-kicker">Travel package</span>
+                <h2 class="pkg-name">{{ pkg.package_name }}</h2>
+                <p class="pkg-price">Rupees: {{ '%.2f'|format(pkg.price) }} <span>/ person</span></p>
+                <span class="package-detail-link">View details <span aria-hidden="true">&rarr;</span></span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</main>
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const searchInput = document.getElementById('searchInput');
         const packages = document.querySelectorAll('.package-item');
 
-        searchInput.addEventListener('keyup', function (e) {
+        searchInput.addEventListener('input', function (e) {
             const term = e.target.value.toLowerCase();
 
             packages.forEach(function (pkg) {
                 const name = pkg.querySelector('.pkg-name').textContent.toLowerCase();
                 if (name.includes(term)) {
-                    pkg.style.display = "flex";  // Show matching package
+                    pkg.style.display = "grid";
                 } else {
                     pkg.style.display = "none";  // Hide non-matching package
                 }
             });
         });
+    });
+
+    document.querySelectorAll('.product-image').forEach(function (image) {
+        image.addEventListener('error', function () {
+            image.hidden = true;
+            image.nextElementSibling.hidden = false;
+        }, { once: true });
     });
 </script>
 

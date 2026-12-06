@@ -4,56 +4,54 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="image_lists">
-  {% for img in package.images %}
-  {% if img.image_path %}
-  <div class="image_style">
-    <img src="{{ url_for('static', filename='pkg_images/' + img.image_path) }}" alt="Images">
-  </div>
+<main class="destination-detail-page">
+  <a class="detail-back-link" href="{{ url_for('home') }}">&larr; Back to destinations</a>
+
+  {% if destination %}
+  <section class="destination-detail-hero">
+    <img src="{{ destination.image }}" alt="{{ destination.name }}">
+    <div class="destination-detail-overlay">
+      <p class="destination-detail-meta">{{ destination.duration }} <span aria-hidden="true">&middot;</span> {{ destination.rating }} rating</p>
+      <h1>{{ destination.name }}</h1>
+      <p>{{ destination.description }}</p>
+      <strong class="destination-detail-price">{{ destination.price }}</strong>
+      <a class="detail-action" href="{{ url_for('booking_route', package_slug=destination.slug) }}">Book Now</a>
+    </div>
+  </section>
   {% else %}
-  <div class="image_style">
-    <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Placeholder Image">
+  {% set package_images = package.images %}
+  {% if package_images %}
+  <section class="destination-detail-hero package-detail-hero">
+    <img src="{{ url_for('static', filename='pkg_images/' + package_images[0].image_path) }}" alt="{{ package.package_name }}">
+    <div class="destination-detail-overlay">
+      <p class="destination-detail-meta">Travel package <span aria-hidden="true">&middot;</span> Per person</p>
+      <h1>{{ package.package_name }}</h1>
+      <p>{{ package.description }}</p>
+      <strong class="destination-detail-price">Rupees: {{ package.price }} / Person</strong>
+      <a class="detail-action" href="{{ url_for('booking_route', package_slug=package.slug) }}">Book Now</a>
+    </div>
+  </section>
+  {% else %}
+  <section class="destination-detail-hero package-detail-hero package-detail-no-image">
+    <div class="destination-detail-overlay">
+      <p class="destination-detail-meta">Travel package <span aria-hidden="true">&middot;</span> Per person</p>
+      <h1>{{ package.package_name }}</h1>
+      <p>{{ package.description }}</p>
+      <strong class="destination-detail-price">Rupees: {{ package.price }} / Person</strong>
+      <a class="detail-action" href="{{ url_for('booking_route', package_slug=package.slug) }}">Book Now</a>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if package_images|length > 1 %}
+  <div class="package-gallery-scroll" aria-label="More {{ package.package_name }} photos">
+    {% for img in package_images[1:] %}
+      {% if img.image_path %}
+      <img src="{{ url_for('static', filename='pkg_images/' + img.image_path) }}" alt="{{ package.package_name }} destination photo">
+      {% endif %}
+    {% endfor %}
   </div>
   {% endif %}
-  {% endfor %}
-</div>
-
-<div class="package-detail-container">
-
-  <div class="package-info">
-
-    <h4 class="mb-3">
-      <b>
-        <u>
-          {{ package.package_name }}
-        </u>
-      </b>
-    </h4>
-
-    <h3 class="text-info">
-      <p>
-        <b>
-          Rupees: {{ package.price }} / Person
-        </b>
-      </p>
-    </h3>
-
-    <p class="lead mt-3">
-      <b>
-        {{ package.description }}
-
-      </b>
-    </p>
-
-
-
-  </div>
-  <div class="form-action">
-    <button class="btn-style-1">
-      <a href="{{ url_for('booking_route', package_slug=package.slug) }}">
-        Book Now
-      </a>
-    </button>
-  </div>
-</div>
+  {% endif %}
+</main>
 {% endblock %}

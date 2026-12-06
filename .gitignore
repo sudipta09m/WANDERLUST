@@ -1,5 +1,6 @@
 .bkz/
 __pycache__/
+.venv/
 *.pyc
 instance/
 plan.txt

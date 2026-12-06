@@ -1,3 +1,4 @@
+from pathlib import Path
 from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 
@@ -99,17 +100,113 @@ def home():
 @app.route('/Destinations')
 def package_list():
     packages = package.query.all()
-    
-    return render_template('Destinations.html', package=packages)
+    package_image_urls = {
+        item.id: url_for('static', filename=f'uploads/{item.image_frame}')
+        for item in packages
+        if item.image_frame
+        and (Path(app.static_folder) / 'uploads' / item.image_frame).is_file()
+    }
+
+    return render_template('Destinations.html', package=packages, package_image_urls=package_image_urls)
 
 @app.route('/Destinations_details/<string:package_slug>')
 def package_details(package_slug):
-    packages = package.query.filter_by(slug=package_slug).first()
-    
-    if package is None:
-        return "package not found", 404
+    packages = package.query.filter_by(slug=package_slug).first_or_404()
     
     return render_template('Destinations_details.html', package=packages)
+
+
+FEATURED_DESTINATIONS = {
+    'darjeeling': {
+        'name': 'Darjeeling',
+        'duration': '7 days',
+        'rating': '4.7',
+        'price': 'Rs 1,999 - 4,999 / day',
+        'booking_price': 1999.0,
+        'currency': 'Rs',
+        'image': 'https://images.unsplash.com/photo-1622308644420-b20142dc993c?q=80&w=1170&auto=format&fit=crop',
+        'description': 'Take in sweeping Himalayan views, tea gardens, and the charm of the Queen of the Hills.',
+    },
+    'gangtok': {
+        'name': 'Gangtok, Sikkim',
+        'duration': '4 days, 5 nights',
+        'rating': '4.9',
+        'price': 'Rs 6,999 - 8,999 / person',
+        'booking_price': 6999.0,
+        'currency': 'Rs',
+        'image': 'https://blog.zippitrip.in/wp-content/uploads/2021/10/gangtok-tour-packages.jpg',
+        'description': 'Discover mountain monasteries, lively markets, and dramatic Himalayan scenery in Sikkim’s capital.',
+    },
+    'paris': {
+        'name': 'Paris, France',
+        'duration': '5 days',
+        'rating': '4.9',
+        'price': '$1,499',
+        'booking_price': 1499.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&auto=format&fit=crop',
+        'description': 'Explore celebrated art, landmark architecture, neighbourhood cafes, and classic French cuisine.',
+    },
+    'maldives': {
+        'name': 'Maldives',
+        'duration': '8 days',
+        'rating': '5.0',
+        'price': '$2,299',
+        'booking_price': 2299.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1200&auto=format&fit=crop',
+        'description': 'Spend your days among clear lagoons, quiet islands, and the Maldives’ distinctive overwater stays.',
+    },
+    'tokyo': {
+        'name': 'Tokyo, Japan',
+        'duration': '6 days',
+        'rating': '4.8',
+        'price': '$1,699',
+        'booking_price': 1699.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&auto=format&fit=crop',
+        'description': 'Experience a city where historic temples, neighbourhood food spots, and modern design sit side by side.',
+    },
+    'dubai': {
+        'name': 'Dubai, UAE',
+        'duration': '5 days',
+        'rating': '4.7',
+        'price': '$1,899',
+        'booking_price': 1899.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&auto=format&fit=crop',
+        'description': 'See striking architecture, lively souks, and the desert landscape just beyond the city.',
+    },
+    'iceland': {
+        'name': 'Iceland',
+        'duration': '9 days',
+        'rating': '4.9',
+        'price': '$1,799',
+        'booking_price': 1799.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1200&auto=format&fit=crop',
+        'description': 'Travel through volcanic landscapes, waterfalls, glaciers, and other natural wonders of Iceland.',
+    },
+    'new-york': {
+        'name': 'New York, USA',
+        'duration': '5 days',
+        'rating': '4.7',
+        'price': '$1,199',
+        'booking_price': 1199.0,
+        'currency': '$',
+        'image': 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=1200&auto=format&fit=crop',
+        'description': 'Explore iconic city landmarks, diverse neighbourhoods, museums, and the energy of New York.',
+    },
+}
+
+
+@app.route('/destination/<string:destination_slug>')
+def featured_destination_details(destination_slug):
+    destination_data = FEATURED_DESTINATIONS.get(destination_slug)
+    if destination_data is None:
+        return 'Destination not found', 404
+    destination = {**destination_data, 'slug': destination_slug}
+    return render_template('Destinations_details.html', destination=destination, package=None)
 
 # THE BOOKING PAGE
 
@@ -119,15 +216,28 @@ def package_details(package_slug):
 
 @app.route('/booking/<string:package_slug>', methods=['GET','POST'])
 def booking_route(package_slug):
-    # Use first_or_404 to handle invalid slugs gracefully
-    package_entry = package.query.filter_by(slug=package_slug).first_or_404()
+    destination = FEATURED_DESTINATIONS.get(package_slug)
+    package_entry = package.query.filter_by(slug=package_slug).first()
+    if package_entry is None and destination is None:
+        return 'Package not found', 404
+    if package_entry is None:
+        package_entry = package(
+            slug=package_slug,
+            package_name=destination['name'],
+            description=destination['description'],
+            price=destination['booking_price'],
+        )
 
     error_msg = None
     if request.method == 'POST':
         try:
             people = int(request.form['number_of_people'])
+            if people < 1:
+                raise ValueError('Number of people must be at least one.')
             # CALCULATE TOTAL HERE (Server-side is secure)
             calculated_total = package_entry.price * people
+            db.session.add(package_entry)
+            db.session.flush()
             # CRITICAL FIX 1: Link the booking to the package ID
             new_booking = booking(
                 full_name=request.form['full_name'],
@@ -149,11 +259,11 @@ def booking_route(package_slug):
             error_msg = f'Error occured while adding booking: {e}'
 
     # Pass 'package_entry' to the template
-    return render_template('booking.html', error_msg=error_msg, package=package_entry)
+    return render_template('booking.html', error_msg=error_msg, package=package_entry, destination=destination)
 @app.route('/thankyou/<string:package_slug>')
 def thankyou(package_slug):
     package_entry = package.query.filter_by(slug=package_slug).first_or_404()
-    return render_template('thankyou.html', package=package_entry)
+    return render_template('thankyou.html', package=package_entry, destination=FEATURED_DESTINATIONS.get(package_slug))
 
 
 
@@ -191,7 +301,7 @@ if __name__ == '__main__':
                 image(image_path="tarapith/tarapith3.jpg", image_id=pkg.id),
                 image(image_path="tarapith/tarapith4.jpg", image_id=pkg.id),
                 image(image_path="tarapith/tarapith5.webp", image_id=pkg.id),
-                image(image_path="tarapith/tarapith5.webp", image_id=pkg.id),
+                image(image_path="tarapith/tarapith6.webp", image_id=pkg.id),
 
             ]
 

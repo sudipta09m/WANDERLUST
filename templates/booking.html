@@ -1,62 +1,71 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="Booking-center">
-    <strong><b>Booking for ( {{package.package_name}} )</b></strong>
-    <div class="Boooking-input-box">
-        <fieldset>
-            <form method="POST" action="{{ url_for('booking_route', package_slug=package.slug) }}">
-                <input type="hidden" id="base-price" value="{{ package.price }}">
+{% set currency = destination.currency if destination else 'Rs' %}
+<main class="booking-page">
+    <a class="detail-back-link" href="{{ url_for('featured_destination_details', destination_slug=package.slug) if destination else url_for('package_details', package_slug=package.slug) }}">&larr; Back to details</a>
+    <section class="booking-card">
+        <header class="booking-header">
+            <p class="booking-eyebrow">Trip reservation</p>
+            <h1>Book {{ package.package_name }}</h1>
+            <p>Enter your details to reserve your place.</p>
+            <div class="booking-rate">
+                <span>Price per person</span>
+                <strong>{{ destination.price if destination else currency ~ ' ' ~ ('%.2f'|format(package.price)) }}</strong>
+            </div>
+        </header>
 
-                <div class="Booking-input">
-                    <label for="full_name">Full Name</label>
-                    <input type="text" name="full_name" id="full_name" required>
-                </div>
-                <div class="Booking-input">
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" required>
-                </div>
-                <div class="Booking-input">
-                    <label for="phone">Phone Number</label>
-                    <input type="text" name="phone" id="phone" required>
-                </div>
-                <div class="Booking-input">
-                    <label for="number_of_people">Number of People</label>
-                    <input type="number" name="number_of_people" id="number_of_people" min="0" value="1" required oninput="calculateTotal()">
-                </div>
+        {% if error_msg %}
+        <p class="booking-error" role="alert">{{ error_msg }}</p>
+        {% endif %}
 
-                <div class="total-price-display" style="margin: 20px 0; font-size: 1.2em; font-weight: bold;">
-                    Total Price: Rs: <span id="total-price">{{ package.price }}</span>
-                </div>
+        <form class="booking-form" method="POST" action="{{ url_for('booking_route', package_slug=package.slug) }}">
+            <input type="hidden" id="base-price" value="{{ package.price }}">
+            <input type="hidden" id="price-currency" value="{{ currency }}">
 
-                <div class="form-action">
-                    <button type="submit" class="submit-btn">Book Now</button>
+            <div class="booking-form-grid">
+                <div class="booking-field">
+                    <label for="full_name">Full name</label>
+                    <input type="text" name="full_name" id="full_name" autocomplete="name" placeholder="Your full name" required>
                 </div>
+                <div class="booking-field">
+                    <label for="email">Email address</label>
+                    <input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="booking-field">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="Your phone number" required>
+                </div>
+                <div class="booking-field">
+                    <label for="number_of_people">Travelers</label>
+                    <input type="number" name="number_of_people" id="number_of_people" min="1" value="1" required oninput="calculateTotal()">
+                </div>
+            </div>
 
-            </form>
-        </fieldset>
-    </div>
-</div>
+            <div class="booking-total" aria-live="polite">
+                <div>
+                    <span>Estimated total</span>
+                    <small>Based on the number of travelers</small>
+                </div>
+                <strong><span id="total-currency">{{ currency }}</span> <span id="total-price">{{ '%.2f'|format(package.price) }}</span></strong>
+            </div>
+
+            <button type="submit" class="booking-submit">Confirm booking</button>
+        </form>
+    </section>
+</main>
 
 <script>
     function calculateTotal() {
-        // 1. Get the base price from the hidden input
         const basePrice = parseFloat(document.getElementById('base-price').value);
-        
-        // 2. Get the number of people. Default to 1 if empty or invalid.
         let numberOfPeople = parseInt(document.getElementById('number_of_people').value);
         if (isNaN(numberOfPeople) || numberOfPeople < 1) {
             numberOfPeople = 1;
         }
-
-        // 3. Calculate total
         const total = basePrice * numberOfPeople;
-
-        // 4. Update the display. toFixed(2) ensures it shows like currency (e.g., 150.00)
         document.getElementById('total-price').innerText = total.toFixed(2);
     }
 
-    // Run calculation once on page load to set initial state
-    window.onload = calculateTotal;
+    calculateTotal();
 </script>
 {% endblock %}

@@ -31,11 +31,11 @@
                     </div>
                     <span class="logo-text">Wanderlust</span>
                 </a>
-                <div class="menu-icon" onclick="toggleMenu()">
+                <button class="menu-icon" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
                 <ul class="nav-links" id="navLinks">
                     <li><a href="{{ url_for('package_list') }}" class="list">Destinations</a></li>
                     <li><a href="#" class="list">Your Booking</a></li>
@@ -160,7 +160,7 @@
                                 </div>
                                 <span class="card-price">1999 - 4999  /Day</span>
                             </div>
-                            <button class="btn btn-gradient">Get Info</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='darjeeling') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -177,16 +177,16 @@
                         </div>
                         <div class="card-content">
                             <p class="card-description">
-                                
+                                Mountain monasteries, local markets, and dramatic Himalayan scenery in Sikkim's capital.
                             </p>
                             <div class="card-footer">
                                 <div class="card-info">
                                     <i data-lucide="clock"></i>
-                                    <span>4 Days and 5 nights</span>
+                                    <span>4 Days</span>
                                     <span class="card-price">6999-8999/Per Person</span>
                                 </div>
                             </div>
-                            <button class="btn btn-gradient">Get Info</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='gangtok') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -210,7 +210,7 @@
                                 </div>
                                 <span class="card-price">$1,499</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='paris') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -234,7 +234,7 @@
                                 </div>
                                 <span class="card-price">$2,299</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='maldives') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -259,7 +259,7 @@
                                 </div>
                                 <span class="card-price">$1,699</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='tokyo') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -284,7 +284,7 @@
                                 </div>
                                 <span class="card-price">$1,899</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='dubai') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -308,7 +308,7 @@
                                 </div>
                                 <span class="card-price">$1,799</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='iceland') }}">Get Info</a>
                         </div>
                     </div>
 
@@ -332,7 +332,7 @@
                                 </div>
                                 <span class="card-price">$1,199</span>
                             </div>
-                            <button class="btn btn-gradient">Book Now</button>
+                            <a class="btn btn-gradient" href="{{ url_for('featured_destination_details', destination_slug='new-york') }}">Get Info</a>
                         </div>
                     </div>
 

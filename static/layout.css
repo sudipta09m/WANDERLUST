@@ -69,91 +69,198 @@
 /* IT APPLIES TO PAGES CONNECT WITH LAYOUT.HTML */
 
 
-/* --- 1. Default Styles (for "Phone") --- */
+/* Package listing */
+.package-list-page {
+    width: min(100%, 1160px);
+    margin: 0 auto;
+}
+
+.package-list-header {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.package-list-eyebrow {
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.package-list-header h1 {
+    color: #fff;
+    font-size: 2rem;
+}
+
+.package-list-page .search-wrapper {
+    width: min(100%, 520px);
+    margin: 0 auto 24px;
+}
+
+.package-search-label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.package-list-page #searchInput {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #18314b;
+    font-size: 1rem;
+}
+
+.package-list-page #searchInput:focus {
+    outline: 3px solid rgba(38, 196, 225, 0.38);
+    border-color: #1bbbd4;
+}
 
 .product_list {
-    /* This helps center the boxes on the page */
     display: grid;
-    justify-content: center;
-    padding-left: 20px;
-    align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+    align-items: stretch;
     gap: 16px;
-    /* Adds space between your boxes */
 }
 
 .curved-transparent-box {
-    /* On mobile, stack items vertically (image on top of text) */
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
+    display: grid;
+    grid-template-columns: minmax(115px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    min-height: 190px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 24px rgba(27, 55, 102, 0.1);
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
 
+.curved-transparent-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.16);
+}
 
-    /* Other styles for your box */
-    
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    width: 90%;
-    /* Make the box fill 90% of the phone screen */
-    max-width: 450px;
-    /* But don't let it get too wide */
-    cursor: pointer;
+.package-image-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(18, 54, 91, 0.24);
 }
 
 .product-image {
-    width: 200px;
-    /* The image will fill the box */
-    height: auto;
-    border-radius: 8px;
-    /* Your curved edges */
-    margin-bottom: 12px;
-    /* Space between image and text */
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    object-fit: cover;
 }
 
-.curved-transparent-box strong {
+.product-image-fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: linear-gradient(145deg, rgba(28, 186, 212, 0.78), rgba(43, 82, 166, 0.88));
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.products-details {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.package-card-kicker {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pkg-name {
+    color: #fff;
     font-size: 1.2rem;
-    text-align: center;
-    /* Center the text on mobile */
+    line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
+.pkg-price {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+}
 
-/* --- 2. "Windows" Styles (for wide screens) --- */
+.pkg-price span {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
 
-/* This line is the Media Query.
-   It means "if the browser window is 768px wide or WIDER, apply these new rules." */
-@media (min-width: 768px) {
+.package-detail-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    padding: 0 13px;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #18b9d4, #2467df);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .package-list-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .package-list-page .search-wrapper {
+        margin-bottom: 16px;
+    }
+
     .product_list {
-        /* This helps center the boxes on the page */
-        display: flex;
-        justify-content: center;
-        gap: 16px;
-        align-items: center;
-        /* Adds space between your boxes */
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
     }
 
     .curved-transparent-box {
-        /* On desktop, put items side-by-side */
-        flex-direction: row;
-        align-items: flex-start;
-        /* Left-align (as you wanted before) */
-        text-align: left;
-        max-width: 500px;
-        /* Allow the box to be wider on desktop */
+        grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+        min-height: 150px;
+        padding: 12px;
     }
 
-    .product-image {
-        /* On desktop, make the image a fixed size */
-        width: 150px;
-        margin-bottom: 0;
-        /* Remove the space from below */
-        margin-right: 16px;
-        /* Add space to the right of the image */
+    .pkg-name {
+        font-size: 1.05rem;
     }
 
-    .curved-transparent-box strong {
-        text-align: left;
-        /* Left-align the text */
+    .pkg-price {
+        font-size: 0.9rem;
+    }
+
+    .package-detail-link {
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 0.82rem;
     }
 }
 
@@ -380,6 +487,190 @@ fieldset {
     /* Adds a little space above the button */
 }
 
+.booking-page {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+.booking-card {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 20px 46px rgba(24, 43, 82, 0.22);
+    backdrop-filter: blur(20px);
+}
+
+.booking-header {
+    padding: 28px 32px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.booking-eyebrow {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.booking-header h1 {
+    margin-bottom: 8px;
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.booking-header > p:not(.booking-eyebrow) {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.booking-rate {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 20px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(19, 51, 91, 0.18);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.booking-rate strong {
+    color: white;
+}
+
+.booking-form {
+    padding: 26px 32px 30px;
+}
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.booking-field {
+    min-width: 0;
+}
+
+.booking-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.booking-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #172f4a;
+    font-size: 1rem;
+}
+
+.booking-field input::placeholder {
+    color: #76869a;
+}
+
+.booking-field input:focus {
+    outline: 3px solid rgba(44, 211, 231, 0.45);
+    border-color: #1bbbd4;
+}
+
+.booking-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 12px;
+    background: rgba(19, 51, 91, 0.2);
+    color: white;
+}
+
+.booking-total > div {
+    display: grid;
+    gap: 4px;
+}
+
+.booking-total small {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.booking-total strong {
+    font-size: 1.3rem;
+    white-space: nowrap;
+}
+
+.booking-submit {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #18b9d4, #2467df);
+    box-shadow: 0 8px 20px rgba(15, 43, 84, 0.22);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.booking-submit:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.booking-error {
+    margin: 18px 32px 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 9px;
+    background: rgba(145, 30, 45, 0.35);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .booking-header {
+        padding: 22px 18px 18px;
+    }
+
+    .booking-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .booking-form {
+        padding: 20px 18px 22px;
+    }
+
+    .booking-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .booking-total {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .booking-error {
+        margin: 16px 18px 0;
+    }
+}
+
 
 
 
@@ -456,24 +747,46 @@ fieldset {
 /* IMAGES STORE IN DESTINATION DETAILS */
 
 .image_lists {
-    display: flex;
-    gap: 8px;
-    overflow-x: scroll;
-    overflow-y: hidden;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
     max-width: 100%;
-    padding-bottom: 10px;
+    padding: 12px 0 20px;
 }
 
 .image_style {
-    flex-shrink: 0;
+    min-width: 0;
 }
 
 .image_style img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(24, 43, 82, 0.18);
+
+}
+
+.package-gallery-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 18px 2px 12px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: rgba(255, 255, 255, 0.65) rgba(255, 255, 255, 0.16);
+    scrollbar-width: thin;
+}
+
+.package-gallery-scroll img {
+    flex: 0 0 220px;
     width: 220px;
     height: 150px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
     object-fit: cover;
-    border-radius: 10px;
-
+    scroll-snap-align: start;
 }
 
 
@@ -504,4 +817,168 @@ fieldset {
     display: flex;
     flex-direction: row;
     gap: 20px;
+}
+
+.destination-detail-page {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 16px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-weight: 600;
+}
+
+.destination-detail-hero {
+    position: relative;
+    display: flex;
+    min-height: 460px;
+    align-items: flex-end;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    background: #355c83;
+    box-shadow: 0 20px 46px rgba(24, 43, 82, 0.24);
+}
+
+.destination-detail-hero > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.package-detail-no-image {
+    background: linear-gradient(135deg, #2879a4, #344f8a 58%, #765b9d);
+}
+
+.destination-detail-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 36px;
+    background: linear-gradient(180deg, transparent 0%, rgba(12, 27, 47, 0.78) 42%, rgba(12, 27, 47, 0.92) 100%);
+}
+
+.destination-detail-meta {
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.destination-detail-overlay h1 {
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 2.4rem;
+    line-height: 1.1;
+}
+
+.destination-detail-overlay > p:not(.destination-detail-meta) {
+    max-width: 620px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.65;
+}
+
+.destination-detail-price {
+    display: block;
+    margin: 18px 0;
+    color: #fff;
+    font-size: 1.15rem;
+}
+
+.detail-action {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background: linear-gradient(100deg, #21b7d5, #2366de);
+    box-shadow: 0 8px 20px rgba(12, 27, 47, 0.25);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+}
+
+.detail-action:hover {
+    filter: brightness(1.08);
+}
+
+.package-detail-container {
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.package-detail-container .mb-3,
+.package-detail-container .text-info {
+    padding-top: 0;
+    color: white;
+}
+
+.package-detail-container .lead {
+    line-height: 1.65;
+}
+
+.destination-detail-page .form-action {
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .destination-detail-hero {
+        min-height: 430px;
+        border-radius: 14px;
+    }
+
+    .destination-detail-overlay {
+        padding: 22px 18px;
+    }
+
+    .destination-detail-overlay h1 {
+        font-size: 1.8rem;
+    }
+
+    .destination-detail-overlay > p:not(.destination-detail-meta) {
+        font-size: 0.95rem;
+    }
+
+    .detail-action {
+        width: 100%;
+    }
+
+    .image_lists {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .package-gallery-scroll {
+        gap: 8px;
+    }
+
+    .package-gallery-scroll img {
+        flex-basis: min(68vw, 220px);
+        width: min(68vw, 220px);
+        height: 130px;
+    }
+
+    .image_style img {
+        height: 125px;
+    }
+
+    .package-detail-container {
+        padding: 16px;
+    }
 }
